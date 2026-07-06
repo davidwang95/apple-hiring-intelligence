@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apple Hiring Intelligence</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <div>
+        <div class="eyebrow">Equity Research Dashboard</div>
+        <h1>Apple Hiring Intelligence</h1>
+        <p id="subtitle"></p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span id="sourceBadge" class="badge"></span>
+      <span id="qualityBadge" class="badge"></span>
+      <button id="exportCsv" class="headerButton">Export CSV</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Dashboard filters">
+      <h3>Filters</h3>
+      <label class="filter-label" for="searchInput">Search</label>
+      <input id="searchInput" class="filter-input" type="search" placeholder="Title, team, theme, skill">
+
+      <label class="filter-label" for="themeFilter">Theme</label>
+      <select id="themeFilter" class="filter-input"></select>
+
+      <label class="filter-label" for="functionFilter">Function</label>
+      <select id="functionFilter" class="filter-input"></select>
+
+      <label class="filter-label" for="locationFilter">Location</label>
+      <select id="locationFilter" class="filter-input"></select>
+
+      <label class="filter-label" for="seniorityFilter">Seniority</label>
+      <select id="seniorityFilter" class="filter-input"></select>
+
+      <h3>Counting</h3>
+      <label class="toggle-row">
+        <span>Retail / pipeline</span>
+        <input id="retailToggle" type="checkbox" checked>
+      </label>
+
+      <div class="method-box">
+        <strong>Counting basis</strong>
+        <span>Unique Apple postings. Location charts are footprint exposure and are not additive headcount.</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="summary-box" id="summaryBox"></section>
+
+      <section class="section takeaways">
+        <div class="section-title">Investor Takeaways</div>
+        <div id="takeawaysList" class="takeaway-grid"></div>
+      </section>
+
+      <section id="kpis" class="kpi-grid"></section>
+
+      <nav class="tabs" aria-label="Dashboard sections">
+        <button class="tab active" data-tab="overview">Overview</button>
+        <button class="tab" data-tab="themes">Themes</button>
+        <button class="tab" data-tab="geography">Geography</button>
+        <button class="tab" data-tab="watchlist">Watchlist</button>
+        <button class="tab" data-tab="postings">Postings</button>
+        <button class="tab" data-tab="quality">QA / Method</button>
+      </nav>
+
+      <section id="overview" class="tab-content active">
+        <div class="two-col">
+          <article class="chart-container">
+            <div class="chart-title">Primary Theme Mix</div>
+            <div id="themeChart" class="chart"></div>
+          </article>
+          <article class="chart-container">
+            <div class="chart-title">Function Mix</div>
+            <div id="functionChart" class="chart"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="themes" class="tab-content">
+        <article class="chart-container">
+          <div class="chart-title">Strategic Theme Exposure</div>
+          <div id="strategicBoard" class="signal-board"></div>
+        </article>
+        <article class="chart-container dossier-panel">
+          <div class="chart-title">Theme Dossiers</div>
+          <div id="themeDossiers" class="dossier-list"></div>
+        </article>
+        <article class="chart-container">
+          <div class="chart-title">Seniority Mix</div>
+          <div id="seniorityChart" class="chart"></div>
+        </article>
+      </section>
+
+      <section id="geography" class="tab-content">
+        <div class="two-col">
+          <article class="chart-container">
+            <div class="chart-title">Country Footprint</div>
+            <div id="geoChart" class="chart"></div>
+          </article>
+          <article class="chart-container">
+            <div class="chart-title">US State Footprint</div>
+            <div id="stateChart" class="chart"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="watchlist" class="tab-content">
+        <article class="chart-container">
+          <div class="tableHeader">
+            <div>
+              <div class="chart-title">Interesting Single-Posting Watchlist</div>
+              <p>Specific role titles that deserve investor attention. These are signals to read, not proof of roadmap timing.</p>
+            </div>
+            <span id="watchlistCount"></span>
+          </div>
+          <div id="watchlistGrid" class="watchlist-grid"></div>
+        </article>
+      </section>
+
+      <section id="postings" class="tab-content">
+        <article class="chart-container table-card">
+          <div class="tableHeader">
+            <div>
+              <div class="chart-title">Filtered Posting Tape</div>
+              <p>Search, filter, and export the role set behind the summary signals.</p>
+            </div>
+            <span id="rowCount"></span>
+          </div>
+          <div class="tableWrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Team</th>
+                  <th>Theme</th>
+                  <th>Function</th>
+                  <th>Location</th>
+                  <th>Date</th>
+                  <th>Seniority</th>
+                  <th>Confidence</th>
+                  <th>Source</th>
+                </tr>
+              </thead>
+              <tbody id="postingsBody"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section id="quality" class="tab-content">
+        <article class="chart-container">
+          <div class="chart-title">Data Quality And Methodology</div>
+          <div id="qualityPanel" class="qualityBody"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="dashboard_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
